@@ -1,0 +1,593 @@
+/* --- Loader Styles --- */
+.loader {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.loader-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #F57C00;
+  animation: loader-bounce 0.6s infinite alternate;
+}
+
+.loader-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.loading-text {
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  font-weight: 500;
+  color: #6c757d;
+  text-align: center;
+}
+
+@keyframes loader-bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* --- Global Styles & Variables --- */
+:root {
+    --brand-orange: #F57C00;
+    --brand-orange-dark: #E65100;
+    --brand-blue-dark: #0D47A1;
+    --brand-blue-primary: #1976D2;
+    --text-primary: #111318;
+    --text-secondary: #6c757d;
+    --surface-light: #f8f9fa;
+    --surface-dark: #e9ecef;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --shadow-soft: 0 6px 20px rgba(17, 19, 24, 0.06);
+
+    /* --- Status Colors --- */
+    --success-green: #28a745;
+    --danger-red: #dc3545;
+    --danger-red-light: #f8d7da;
+    --danger-text-dark: #721c24;
+    --warning-bg-light: #fff3cd;
+    --warning-text-dark: #856404;
+
+    --border-light: #e1e5e9;
+}
+
+/* --- Main Layout --- */
+.ps-page-container {
+    margin-top: -7rem;
+    padding: 2rem 1rem;
+    background-color: var(--surface-light);
+    min-height: 100vh;
+    font-family: 'Poppins', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ps-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.ps-page-header h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    color: var(--brand-blue-dark);
+    margin-bottom: 0.5rem;
+}
+
+.ps-page-header p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ps-main-container {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    background: white;
+}
+
+@media (min-width: 1024px) {
+    .ps-main-container {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+.ps-loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+/* --- Left Panel --- */
+.ps-left-panel {
+    background-image: linear-gradient(rgba(13, 71, 161, 0.9), rgba(13, 71, 161, 0.95)), url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ps-left-panel-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin: 0 0 2.5rem 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ps-left-panel-info {
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 2rem;
+}
+
+.ps-info-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #dbeafe;
+    margin-bottom: 1rem;
+}
+
+.ps-info-list {
+    list-style-type: none;
+    font-size: 1rem;
+    color: #bfdbfe;
+    padding-left: 0;
+    margin: 0;
+}
+
+.ps-info-list li {
+    margin-bottom: 0.75rem;
+    padding-left: 1.75rem;
+    position: relative;
+}
+
+.ps-info-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--brand-orange);
+    font-weight: 700;
+}
+
+/* --- Right Panel (Form) --- */
+.ps-right-panel {
+    background-color: white;
+}
+
+.ps-form-body {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 500px;
+}
+
+.ps-form-title {
+    font-size: 1.5rem;
+    color: var(--brand-blue-dark);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* --- Upload Area --- */
+.ps-upload-area {
+    border: 2px dashed var(--surface-dark);
+    border-radius: var(--radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.ps-upload-area:hover {
+    border-color: var(--brand-orange);
+    background-color: var(--surface-light);
+    transform: translateY(-2px);
+}
+
+.ps-upload-icon {
+    font-size: 3rem;
+    color: var(--brand-blue-primary);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.ps-upload-label {
+    background-color: var(--brand-blue-primary);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.ps-upload-label:hover {
+    background-color: var(--brand-blue-dark);
+    transform: translateY(-1px);
+}
+
+.ps-upload-hint {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* --- Preview Container --- */
+.ps-preview-container {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.ps-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: var(--surface-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.ps-preview-header h4 {
+    margin: 0;
+    color: var(--brand-blue-dark);
+    font-size: 1.2rem;
+}
+
+.ps-remove-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-size: 1.1rem;
+}
+
+.ps-remove-btn:hover {
+    color: var(--danger-red);
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.ps-file-preview {
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    gap: 1.5rem;
+}
+
+.ps-file-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--brand-blue-primary), var(--brand-blue-dark));
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.ps-file-details {
+    flex: 1;
+}
+
+.ps-file-name {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.ps-file-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.ps-file-meta span {
+    padding: 0.25rem 0.75rem;
+    background-color: var(--surface-light);
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.ps-preview-actions {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+}
+
+/* --- Success/Status Message --- */
+.ps-success-message {
+    text-align: center;
+}
+
+.ps-success-header {
+    margin-bottom: 2rem;
+}
+
+.ps-success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.ps-success-title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+/* Apply colors based on parent status class */
+.ps-success-header.status-success .ps-success-icon,
+.ps-success-header.status-success .ps-success-title {
+    color: var(--success-green);
+}
+
+.ps-success-header.status-danger .ps-success-icon,
+.ps-success-header.status-danger .ps-success-title {
+    color: var(--danger-red);
+}
+
+.ps-success-header.status-pending .ps-success-icon,
+.ps-success-header.status-pending .ps-success-title {
+    color: var(--warning-text-dark);
+}
+
+/* --- Status Notification Box (For 'correction required') --- */
+.ps-status-notification {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+}
+
+.ps-status-notification.status-danger {
+    background-color: var(--danger-red-light);
+    border-color: var(--danger-red);
+    color: var(--danger-text-dark);
+}
+
+.ps-status-notification-icon {
+    font-size: 1.25rem;
+    margin-right: 1rem;
+    margin-top: 0.25rem;
+}
+
+.ps-status-notification-text strong {
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.ps-status-notification-text p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* --- Submission Details (On Success) --- */
+.ps-submission-details {
+    background: var(--surface-light);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.ps-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.ps-detail-item:last-child {
+    border-bottom: none;
+}
+
+.ps-detail-label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ps-detail-value {
+    color: var(--text-secondary);
+}
+
+.ps-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--warning-bg-light);
+    color: var(--warning-text-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.ps-status-icon {
+    font-size: 0.8rem;
+}
+
+.ps-success-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ps-success-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Buttons --- */
+.ps-btn {
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    min-width: 140px;
+}
+
+.ps-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ps-btn-primary {
+    background-color: var(--brand-orange);
+    color: white;
+}
+
+.ps-btn-primary:hover:not(:disabled) {
+    background-color: var(--brand-orange-dark);
+    transform: translateY(-1px);
+}
+
+.ps-btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--brand-blue-primary);
+    color: var(--brand-blue-primary);
+}
+
+.ps-btn-outline:hover {
+    background-color: var(--brand-blue-primary);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.ps-btn-icon {
+    font-size: 0.9rem;
+}
+
+/* Spinner for fallback */
+.ps-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: ps-spin 1s linear infinite;
+}
+
+@keyframes ps-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (min-width: 768px) {
+    .ps-preview-actions,
+    .ps-success-actions {
+        justify-content: center;
+    }
+
+    .ps-btn {
+        min-width: 160px;
+    }
+}
+
+@media (max-width: 767px) {
+    .ps-form-body {
+        padding: 1.5rem;
+    }
+
+    .ps-file-preview {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .ps-file-meta {
+        justify-content: center;
+    }
+
+    .ps-preview-actions {
+        flex-direction: column;
+    }
+
+    .ps-success-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ps-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* --- Additional loader styles for button integration --- */
+.ps-btn .loader {
+    display: flex;
+    gap: 0.3rem;
+    margin-right: 0.5rem;
+}
+
+.ps-btn .loader-dot {
+    width: 8px;
+    height: 8px;
+    background-color: currentColor;
+}
+
+/* Ensure loader works well in buttons */
+.ps-btn:disabled .loader-dot {
+    background-color: currentColor;
+}
